@@ -1,0 +1,22 @@
+# 環境変数（絶対にコミットしない）
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# 依存パッケージ
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# ビルド成果物
+dist/
+build/
+.next/
+
+# OS
+.DS_Store
+
+# ログ
+*.log

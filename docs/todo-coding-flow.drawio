@@ -1,0 +1,533 @@
+<mxfile host="app.diagrams.net" modified="2026-02-20" agent="draw.io" type="device">
+  <diagram id="todo-flow" name="ToDo実装フロー">
+    <mxGraphModel dx="1800" dy="6800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="8000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- タイトル -->
+        <mxCell id="title" value="ToDo アプリ 実装フロー（上から順番に進める）" style="text;html=1;fontSize=24;fontStyle=1;align=center;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="100" y="20" width="800" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="赤い矢印を辿って上から下へ。各ボックスが終わったら次の矢印先へ進む。" style="text;html=1;fontSize=14;align=center;fontColor=#333333;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="150" y="60" width="700" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- 全体構成 -->
+        <mxCell id="arch" value="全体像: ユーザー → Frontend(Next.js:3000) → Backend(NestJS:3001) → DB(将来)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#999999;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="150" y="110" width="700" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- START -->
+        <mxCell id="start" value="START" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E53935;strokeColor=#B71C1C;fontSize=16;fontStyle=1;fontColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="420" y="170" width="160" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="start_to_s1h" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="start" target="s1h">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- STEP 1 -->
+        <!-- ============================================ -->
+        <mxCell id="s1h" value="STEP 1/7  Todoデータの構造を定義する" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2E7D32;strokeColor=#1B5E20;fontSize=14;fontStyle=1;fontColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="200" y="240" width="600" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s1h_to_s1f" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s1h" target="s1f">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s1f" value="backend/src/todos/entities/todo.entity.ts を開く" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#999999;fontSize=12;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="300" width="500" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s1f_to_s1d1" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s1f" target="s1d1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s1d1" value="id: number を定義する（識別番号）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="360" width="400" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s1d1_to_s1d2" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s1d1" target="s1d2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s1d2" value="title: string を定義する（Todoの内容）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="415" width="400" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s1d2_to_s1d3" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s1d2" target="s1d3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s1d3" value="completed: boolean を定義する（完了かどうか）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="470" width="400" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s1d3_to_s1d4" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s1d3" target="s1d4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s1d4" value="createdAt: Date を定義する（作成日時）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="525" width="400" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s1d4_to_s1ok" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s1d4" target="s1ok">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s1ok" value="確認: 4つのプロパティが定義できた → STEP 2 へ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#2E7D32;fontSize=12;fontColor=#000000;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="250" y="585" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s1ok_to_s2h" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s1ok" target="s2h">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- STEP 2 -->
+        <!-- ============================================ -->
+        <mxCell id="s2h" value="STEP 2/7  入力データの型を定義する（DTO）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2E7D32;strokeColor=#1B5E20;fontSize=14;fontStyle=1;fontColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="200" y="650" width="600" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s2h_to_s2f" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s2h" target="s2f">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2f" value="backend/src/todos/dto/create-todo.dto.ts を開く" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#999999;fontSize=12;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="710" width="500" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s2f_to_s2d1" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s2f" target="s2d1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2d1" value="title: string を定義する（追加時に送るデータはこれだけ）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="770" width="400" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s2d1_to_s2note" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s2d1" target="s2note">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2note" value="理由: id や createdAt はサーバーが自動付与するので、入力には不要" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="250" y="825" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s2note_to_s2ok" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s2note" target="s2ok">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2ok" value="確認: title: string が定義できた → STEP 3 へ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#2E7D32;fontSize=12;fontColor=#000000;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="250" y="875" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s2ok_to_s3h" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s2ok" target="s3h">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- STEP 3 -->
+        <!-- ============================================ -->
+        <mxCell id="s3h" value="STEP 3/7  処理ロジック（Service）を実装する ★メイン作業" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2E7D32;strokeColor=#1B5E20;fontSize=14;fontStyle=1;fontColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="200" y="940" width="600" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s3h_to_s3f" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s3h" target="s3f">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3f" value="backend/src/todos/todos.service.ts を開く" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#999999;fontSize=12;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="1000" width="500" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s3f_to_s3m0" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s3f" target="s3m0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3m0" value="① private todos: Todo[] = [] を書く（データを保持する配列）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="1060" width="400" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s3m0_to_s3m1" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s3m0" target="s3m1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3m1" value="② findAll() を実装する（配列の中身を全部返す）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="1120" width="400" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s3m1_to_s3m2" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s3m1" target="s3m2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3m2" value="③ create(dto) を実装する（新しいTodoを配列に追加して返す）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="1180" width="400" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s3m2_to_s3m3" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s3m2" target="s3m3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3m3" value="④ update(id, dto) を実装する（指定idのTodoを更新して返す）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="1240" width="400" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s3m3_to_s3m4" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s3m3" target="s3m4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3m4" value="⑤ remove(id) を実装する（指定idのTodoを配列から削除）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="1300" width="400" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s3m4_to_s3why" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s3m4" target="s3why">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3why" value="理由: Controller=受付係、Service=処理係。役割を分けるのがNestの基本設計" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="250" y="1360" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s3why_to_s3ok" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s3why" target="s3ok">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3ok" value="確認: 5つのメソッドが全て実装できた → STEP 4 へ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#2E7D32;fontSize=12;fontColor=#000000;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="250" y="1410" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s3ok_to_s4h" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s3ok" target="s4h">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- STEP 4 -->
+        <!-- ============================================ -->
+        <mxCell id="s4h" value="STEP 4/7  Controller（API入口）を確認する" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#616161;strokeColor=#424242;fontSize=14;fontStyle=1;fontColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="200" y="1475" width="600" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s4h_to_s4f" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s4h" target="s4f">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4f" value="backend/src/todos/todos.controller.ts を開く" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#999999;fontSize=12;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="1535" width="500" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s4f_to_s4c1" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s4f" target="s4c1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4c1" value="@Get() → findAll() に繋がっているか確認" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="1595" width="400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s4c1_to_s4c2" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s4c1" target="s4c2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4c2" value="@Post() → create() に繋がっているか確認" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="1645" width="400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s4c2_to_s4c3" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s4c2" target="s4c3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4c3" value="@Patch(':id') → update() に繋がっているか確認" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="1695" width="400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s4c3_to_s4c4" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s4c3" target="s4c4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4c4" value="@Delete(':id') → remove() に繋がっているか確認" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="1745" width="400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s4c4_to_s4ok" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s4c4" target="s4ok">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4ok" value="確認: 4つのルートが全てServiceに繋がっている → STEP 5 へ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#2E7D32;fontSize=12;fontColor=#000000;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="250" y="1800" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s4ok_to_s5h" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s4ok" target="s5h">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- STEP 5 -->
+        <!-- ============================================ -->
+        <mxCell id="s5h" value="STEP 5/7  curlでAPI単体テスト（フロント無しで確認）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E65100;strokeColor=#BF360C;fontSize=14;fontStyle=1;fontColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="200" y="1865" width="600" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s5h_to_s5t1" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s5h" target="s5t1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s5t1" value="① curl http://127.0.0.1:3001/todos を実行（全件取得テスト）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="250" y="1925" width="500" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s5t1_to_s5t1r" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s5t1" target="s5t1r">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s5t1r" value="→ [] が返ればOK（まだ空）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#2E7D32;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="350" y="1980" width="300" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="s5t1r_to_s5t2" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s5t1r" target="s5t2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s5t2" value="② curl -X POST で Todo を1件追加テスト" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="250" y="2025" width="500" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s5t2_to_s5t2r" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s5t2" target="s5t2r">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s5t2r" value="→ 追加されたTodoオブジェクトが返ればOK" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#2E7D32;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="350" y="2080" width="300" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="s5t2r_to_s5t3" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s5t2r" target="s5t3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s5t3" value="③ 再度 curl http://127.0.0.1:3001/todos を実行" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="250" y="2125" width="500" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s5t3_to_s5t3r" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s5t3" target="s5t3r">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s5t3r" value="→ ②で追加したTodoが含まれていればOK" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#2E7D32;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="350" y="2180" width="300" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="s5t3r_to_s5mile" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s5t3r" target="s5mile">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s5mile" value="Backend 完成！ ここから Frontend へ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1565C0;strokeColor=#0D47A1;fontSize=14;fontStyle=1;fontColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="300" y="2230" width="400" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s5mile_to_s6h" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s5mile" target="s6h">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- STEP 6 -->
+        <!-- ============================================ -->
+        <mxCell id="s6h" value="STEP 6/7  Frontend — Todo一覧を画面に表示する" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1565C0;strokeColor=#0D47A1;fontSize=14;fontStyle=1;fontColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="200" y="2300" width="600" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s6h_to_s6f" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s6h" target="s6f">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s6f" value="frontend/src/app/page.tsx を開く" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#999999;fontSize=12;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="2360" width="500" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s6f_to_s6d1" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s6f" target="s6d1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s6d1" value="① ファイル先頭に 'use client' を追加する（ブラウザで動くコンポーネント宣言）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="250" y="2420" width="500" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s6d1_to_s6d2" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s6d1" target="s6d2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s6d2" value="② useState で todos 配列を用意する（データの入れ物）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="250" y="2480" width="500" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s6d2_to_s6d3" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s6d2" target="s6d3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s6d3" value="③ useEffect の中で fetch('http://127.0.0.1:3001/todos') を呼ぶ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="250" y="2540" width="500" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s6d3_to_s6d4" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s6d3" target="s6d4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s6d4" value="④ 取得したJSONを setTodos() でstateに入れる" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="250" y="2600" width="500" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s6d4_to_s6d5" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s6d4" target="s6d5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s6d5" value="⑤ todos.map() でTodoを1件ずつ画面にリスト表示する" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="250" y="2660" width="500" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s6d5_to_s6ok" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s6d5" target="s6ok">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s6ok" value="確認: localhost:3000 でTodo一覧が表示された → STEP 7 へ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#2E7D32;fontSize=12;fontColor=#000000;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="250" y="2720" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s6ok_to_s7h" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s6ok" target="s7h">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- STEP 7 -->
+        <!-- ============================================ -->
+        <mxCell id="s7h" value="STEP 7/7  Frontend — 追加・完了切替・削除UIを実装する" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1565C0;strokeColor=#0D47A1;fontSize=14;fontStyle=1;fontColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="200" y="2785" width="600" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s7h_to_s7f" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s7h" target="s7f">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s7f" value="frontend/src/app/page.tsx（同じファイル）に追記していく" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#999999;fontSize=12;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="2845" width="500" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s7f_to_s7a1" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s7f" target="s7a1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 追加 -->
+        <mxCell id="s7a_label" value="まず「追加機能」を作る" style="text;html=1;fontSize=13;fontStyle=1;align=left;fontColor=#E53935;" vertex="1" parent="1">
+          <mxGeometry x="250" y="895" width="200" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s7a1" value="テキスト入力欄を配置する" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="2910" width="400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s7a1_to_s7a2" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s7a1" target="s7a2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s7a2" value="「追加」ボタンを配置する" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="2960" width="400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s7a2_to_s7a3" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s7a2" target="s7a3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s7a3" value="ボタン押下 → POST /todos に fetch で送信する" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="3010" width="400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s7a3_to_s7a4" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s7a3" target="s7a4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s7a4" value="追加後に一覧を再取得して画面を更新する" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="3060" width="400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s7a4_to_s7aok" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s7a4" target="s7aok">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s7aok" value="確認: ブラウザでTodoを追加できた → 次は完了切替" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#2E7D32;fontSize=11;fontColor=#000000;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="300" y="3110" width="400" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="s7aok_to_s7t1" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s7aok" target="s7t1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 完了切替 -->
+        <mxCell id="s7t1" value="各Todoにチェックボックスを表示する" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="3165" width="400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s7t1_to_s7t2" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s7t1" target="s7t2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s7t2" value="チェック変更 → PATCH /todos/:id に fetch で送信する" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="3215" width="400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s7t2_to_s7t3" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s7t2" target="s7t3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s7t3" value="completed の true/false が切り替わり画面に反映される" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="3265" width="400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s7t3_to_s7tok" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s7t3" target="s7tok">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s7tok" value="確認: チェックで完了切替ができた → 次は削除" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#2E7D32;fontSize=11;fontColor=#000000;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="300" y="3315" width="400" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="s7tok_to_s7del1" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s7tok" target="s7del1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 削除 -->
+        <mxCell id="s7del1" value="各Todoに「削除」ボタンを表示する" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="3370" width="400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s7del1_to_s7del2" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s7del1" target="s7del2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s7del2" value="ボタン押下 → DELETE /todos/:id に fetch で送信する" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="3420" width="400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s7del2_to_s7del3" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s7del2" target="s7del3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s7del3" value="削除後に一覧を再取得して画面を更新する" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="3470" width="400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s7del3_to_s7ok" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s7del3" target="s7ok">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s7ok" value="確認: 追加・完了切替・削除が全て動く → 完成！" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#2E7D32;fontSize=12;fontColor=#000000;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="250" y="3525" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s7ok_to_goal" value="" edge="1" style="rounded=1;strokeWidth=3;strokeColor=#E53935;" parent="1" source="s7ok" target="goal">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- GOAL -->
+        <mxCell id="goal" value="ToDo アプリ（最小CRUD）完成！" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E53935;strokeColor=#B71C1C;fontSize=18;fontStyle=1;fontColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="300" y="3585" width="400" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- 凡例 -->
+        <!-- ============================================ -->
+        <mxCell id="leg_title" value="凡例" style="text;html=1;fontSize=14;fontStyle=1;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="40" y="3680" width="100" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="lg1" value="" style="rounded=1;fillColor=#2E7D32;strokeColor=#1B5E20;" vertex="1" parent="1">
+          <mxGeometry x="40" y="3715" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lg1t" value="Backend STEP ヘッダー" style="text;html=1;fontSize=12;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="70" y="3715" width="250" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lg2" value="" style="rounded=1;fillColor=#1565C0;strokeColor=#0D47A1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="3745" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lg2t" value="Frontend STEP ヘッダー" style="text;html=1;fontSize=12;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="70" y="3745" width="250" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lg3" value="" style="rounded=1;fillColor=#E65100;strokeColor=#BF360C;" vertex="1" parent="1">
+          <mxGeometry x="40" y="3775" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lg3t" value="テスト STEP ヘッダー" style="text;html=1;fontSize=12;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="70" y="3775" width="250" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lg4" value="" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="40" y="3805" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lg4t" value="Backend で書くコード" style="text;html=1;fontSize=12;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="70" y="3805" width="250" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lg5" value="" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="3835" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lg5t" value="Frontend で書くコード" style="text;html=1;fontSize=12;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="70" y="3835" width="250" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lg6" value="" style="rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="40" y="3865" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lg6t" value="テスト / 理由説明" style="text;html=1;fontSize=12;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="70" y="3865" width="250" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lg7" value="" style="rounded=1;fillColor=#C8E6C9;strokeColor=#2E7D32;" vertex="1" parent="1">
+          <mxGeometry x="40" y="3895" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lg7t" value="完了条件 / 確認ポイント" style="text;html=1;fontSize=12;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="70" y="3895" width="250" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lg8" value="→" style="text;html=1;fontSize=16;fontStyle=1;fontColor=#E53935;" vertex="1" parent="1">
+          <mxGeometry x="40" y="3925" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lg8t" value="赤矢印 = 作業の進行方向（この順に進める）" style="text;html=1;fontSize=12;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="70" y="3925" width="350" height="20" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
